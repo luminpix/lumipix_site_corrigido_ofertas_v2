@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LumiPix • Portfólio de Imagens</title>
+  <meta name="description" content="Site de portfólio visual da LumiPix. Galeria rápida, responsiva e leve, com foco em imagens." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-grad-start:#2a1fbc;
+      --bg-grad-mid:#8a2a7a;
+      --bg-grad-end:#f55b2d;
+      --text:#ffffff;
+      --muted:#e6e6e6;
+      --card:#0f0f14a6;
+      --accent:#ffd166;
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 10% 10%, var(--bg-grad-mid), transparent 50%),
+                  radial-gradient(1200px 800px at 90% 10%, var(--bg-grad-end), transparent 50%),
+                  radial-gradient(1400px 900px at 20% 90%, var(--bg-grad-start), transparent 60%),
+                  #140b2b;
+      background-attachment: fixed;
+    }
+    header{
+      position:sticky; top:0; z-index:20; backdrop-filter:blur(8px);
+      background:linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.05));
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .wrap{max-width:1200px; margin:auto; padding:18px 20px;}
+    .brand{display:flex; align-items:center; gap:14px}
+    .brand img{width:44px; height:44px; object-fit:contain; border-radius:10px}
+    .brand h1{margin:0; font-size:1.35rem; letter-spacing:.3px}
+    nav{display:flex; gap:14px; align-items:center; justify-content:flex-end}
+    .btn{padding:10px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.16); color:#fff; text-decoration:none; display:inline-flex; align-items:center; gap:8px}
+    .btn:hover{transform:translateY(-1px); box-shadow:var(--shadow)}
+    .hero{display:grid; grid-template-columns:1.2fr .8fr; gap:28px; align-items:center; padding:44px 20px}
+    .card{background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow)}
+    .hero h2{font-size:2.2rem; margin:0 0 10px}
+    .hero p{color:var(--muted); margin:0 0 16px}
+
+    /* Galeria */
+    .gallery{padding:10px 20px 60px}
+    .gallery h2{margin:0 0 12px}
+    .hint{color:var(--muted); margin:0 0 18px}
+
+    /* Slider Antes & Depois (sem dependências) */
+    .ba{position:relative; width:100%; max-width:980px; margin:18px auto; border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,.12); box-shadow:var(--shadow); background:#000}
+    .ba .frame{position:relative; width:100%; aspect-ratio: 16/9;}
+    .ba img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+    .ba img.before{clip-path: inset(0 50% 0 0);}
+    .ba .handle{position:absolute; top:0; bottom:0; width:2px; left:50%; background:#fff; box-shadow:0 0 0 2px rgba(0,0,0,.25);}
+    .ba .knob{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:34px; height:34px; border-radius:999px; background:#fff; border:2px solid #000; box-shadow:0 6px 16px rgba(0,0,0,.35);}
+    .ba .range{position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:ew-resize}
+    .ba .label{position:absolute; top:12px; padding:6px 10px; border-radius:999px; font-size:.85rem; background:rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.18)}
+    .ba .label.left{left:12px}
+    .ba .label.right{right:12px}
+
+    footer{border-top:1px solid rgba(255,255,255,.08); background:linear-gradient(0deg, rgba(0,0,0,.35), rgba(0,0,0,.05));}
+    footer .wrap{display:grid; gap:16px; grid-template-columns:1fr auto; align-items:center}
+    footer small{color:var(--muted)}
+
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .ba .label{font-size:.78rem}
+    }
+
+    /* Preços */
+    .pricing{display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); margin:20px 0}
+    .pricing .card h3{margin:0 0 10px}
+    .pricing .price{font-size:1.4rem; font-weight:600; margin:0 0 14px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap" style="display:flex; align-items:center; justify-content:space-between; gap:12px">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Logo LumiPix" loading="eager" />
+        <h1>LumiPix</h1>
+      </div>
+      <nav>
+        <a class="btn" href="#galeria">Galeria</a>
+        <a class="btn" href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="card">
+        <h2>Imagens que brilham.</h2>
+        <p>Bem-vindo ao portfólio visual da <strong>LumiPix</strong>. Esta página foi pensada para ser 100% focada em imagens, com carregamento rápido, grade responsiva e visual que combina com a sua marca.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <a class="btn" href="#galeria">Ver portfólio</a>
+          <a class="btn" href="#contato">Solicitar orçamento</a>
+        </div>
+      </div>
+      <div class="card" style="display:grid; place-items:center; min-height:220px">
+        <img src="assets/logo.png" alt="LumiPix" style="width:min(100%,420px); height:auto" />
+      </div>
+    </section>
+
+    <section id="galeria" class="gallery wrap">
+      <h2>Antes & Depois</h2>
+      <p class="hint">Arraste no centro das imagens para comparar o <strong>Antes</strong> e o <strong>Depois</strong>. (Funciona offline, sem internet)</p>
+
+      <!-- Hambúrguer -->
+      <div class="ba" data-title="Hambúrguer">
+        <div class="frame">
+          <img class="after"  src="images/burger-depois.jpg" alt="Hambúrguer - Depois">
+          <img class="before" src="images/burger-antes.jpg" alt="Hambúrguer - Antes">
+          <div class="handle"></div>
+          <div class="knob"></div>
+          <input class="range" type="range" min="0" max="100" value="50" aria-label="Comparador Hambúrguer">
+          <div class="label left">Antes</div>
+          <div class="label right">Depois</div>
+        </div>
+      </div>
+
+      <!-- Pizza -->
+      <div class="ba" data-title="Pizza">
+        <div class="frame">
+          <img class="after"  src="images/pizza-depois.jpg" alt="Pizza - Depois">
+          <img class="before" src="images/pizza-antes.jpg" alt="Pizza - Antes">
+          <div class="handle"></div>
+          <div class="knob"></div>
+          <input class="range" type="range" min="0" max="100" value="50" aria-label="Comparador Pizza">
+          <div class="label left">Antes</div>
+          <div class="label right">Depois</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="wrap" style="padding:0 20px 60px">
+      <div class="card">
+        <h2>Ofertas especiais LumiPix</h2>
+        <p style="color:var(--muted)">Escolha o pacote ideal para você e faça sua compra de forma segura:</p>
+        <div class="pricing">
+          <div class="card">
+            <h3>Pacote com 10</h3>
+            <p class="price">R$ 117,00</p>
+            <a class="btn" href="https://pay.herospark.com/domine-tema-do-produto-conteudo-e-alcance-resultado-454517" target="_blank" rel="noopener">Comprar agora</a>
+          </div>
+          <div class="card">
+            <h3>Pacote com 5</h3>
+            <p class="price">R$ 59,99</p>
+            <a class="btn" href="https://pay.herospark.com/melhoria-de-5-imagem-comida-454830" target="_blank" rel="noopener">Comprar agora</a>
+          </div>
+        </div>
+        <h2>Entre em contato</h2>
+        <p style="color:var(--muted)">Prefere falar diretamente? Estamos no WhatsApp!</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap">
+          <a class="btn" href="https://wa.link/raqtcj" target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <a class="btn" href="mailto:contato@lumipix.com">contato@lumipix.com</a>
+          <a class="btn" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'})">Voltar ao topo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <small>© <span id="year"></span> LumiPix. Todos os direitos reservados.</small>
+      <small>Feito com ♥ • Otimizado para imagens</small>
+    </div>
+  </footer>
+
+  <script>
+    // Ano atual
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Slider sem dependências
+    document.querySelectorAll('.ba').forEach((ba)=>{
+      const frame = ba.querySelector('.frame');
+      const beforeImg = ba.querySelector('img.before');
+      const handle = ba.querySelector('.handle');
+      const knob = ba.querySelector('.knob');
+      const range = ba.querySelector('.range');
+
+      function set(v){
+        v = Math.max(0, Math.min(100, v));
+        beforeImg.style.clipPath = `inset(0 ${100-v}% 0 0)`;
+        handle.style.left = v + '%';
+        knob.style.left = v + '%';
+      }
+      set(50);
+
+      range.addEventListener('input', e => set(e.target.value));
+
+      let dragging = false;
+      function posFromEvent(e){
+        const rect = frame.getBoundingClientRect();
+        const x = (e.clientX ?? (e.touches?.[0]?.clientX || 0)) - rect.left;
+        return (x/rect.width)*100;
+      }
+      function start(e){ dragging = true; set(posFromEvent(e)); e.preventDefault(); }
+      function move(e){ if(!dragging) return; set(posFromEvent(e)); }
+      function end(){ dragging = false; }
+
+      frame.addEventListener('pointerdown', start);
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', end);
+      // Suporte touch
+      frame.addEventListener('touchstart', start, {passive:false});
+      window.addEventListener('touchmove', move, {passive:false});
+      window.addEventListener('touchend', end);
+    });
+  </script>
+</body>
+</html>
